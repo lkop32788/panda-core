@@ -1,0 +1,6 @@
+[submodule "panda-sing-box"]
+	path = panda-sing-box
+	url = https://github.com/lkop32788/panda-sing-box
+[submodule "ray2sing"]
+	path = ray2sing
+	url = git@github.com:lkop32788/ray2sing.git

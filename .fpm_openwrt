@@ -1,0 +1,27 @@
+-s dir
+--name panda-core
+--category net
+--license GPL-3.0-or-later
+--description "The universal proxy platform."
+--url "https://panda.com/"
+--maintainer "panda <wrt@panda.com>"
+--no-deb-generate-changes
+
+--config-files /etc/config/panda
+--config-files /etc/panda/config.json
+
+--depends ca-bundle
+--depends kmod-inet-diag
+--depends kmod-tun
+--depends firewall4
+--depends kmod-nft-queue
+
+--before-remove release/config/openwrt.prerm
+
+release/config/config.json=/etc/panda/config.json
+
+release/config/openwrt.conf=/etc/config/panda
+release/config/openwrt.init=/etc/init.d/panda
+release/config/openwrt.keep=/lib/upgrade/keep.d/panda 
+
+LICENSE.md=/usr/share/licenses/panda-core/LICENSE.md

@@ -1,0 +1,18 @@
+#!/sbin/openrc-run
+
+name=$RC_SVCNAME
+description="panda-core service"
+supervisor="supervise-daemon"
+command="/usr/bin/panda-core"
+command_args="-D /var/lib/panda-core -C /etc/panda-core run"
+extra_started_commands="reload"
+
+depend() {
+	after net dns
+}
+
+reload() {
+	ebegin "Reloading $RC_SVCNAME"
+        $supervisor "$RC_SVCNAME" --signal HUP
+	eend $?
+}

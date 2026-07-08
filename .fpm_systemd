@@ -1,0 +1,21 @@
+-s dir
+--name panda-core
+--category net
+--license GPL-3.0-or-later
+--description "The universal proxy platform."
+--url "https://panda.com/"
+--maintainer "panda <core@panda.com>"
+--deb-field "Bug: https://github.com/lkop32788/panda-core/issues"
+--no-deb-generate-changes
+--config-files /etc/panda-core/config.json
+--after-install release/config/panda-core.postinst
+
+release/config/config.json=/etc/panda-core/config.json
+
+release/config/panda-core.service=/usr/lib/systemd/system/panda-core.service
+release/config/panda-core@.service=/usr/lib/systemd/system/panda-core@.service
+release/config/panda-core.sysusers=/usr/lib/sysusers.d/panda-core.conf
+release/config/panda-core.rules=usr/share/polkit-1/rules.d/panda-core.rules
+release/config/panda-core-split-dns.xml=/usr/share/dbus-1/system.d/panda-core-split-dns.conf
+
+LICENSE.md=/usr/share/licenses/panda-core/LICENSE.md
